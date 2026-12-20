@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Печенька кликер</title>
+<meta name="theme-color" content="#2a1a10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%5Cu041f%5Cu0435%5Cu0447%5Cu0435%5Cu043d%5Cu044c%5Cu043a%5Cu0430%20%5Cu043a%5Cu043b%5Cu0438%5Cu043a%5Cu0435%5Cu0440%22%2C%20%22short_name%22%3A%20%22%5Cu041f%5Cu0435%5Cu0447%5Cu0435%5Cu043d%5Cu044c%5Cu043a%5Cu0430%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f3e9d2%22%2C%20%22theme_color%22%3A%20%22%232a1a10%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAIyklEQVR4nO2dPc8WRRSGD0qMjYbEwoKO2FlRmEBhtKGz849Y%2BhMs%2FSN2dDQaC0goqOwIHYUFCZHGmBgsyMi%2B%2Bz77NXtm5nxcVwcvPO9%2B3Necs7Oz%2B9wQSM%2B%2F%2F%2Fz1dulnH3706Y2e29Kb0DsH66wFf05UET4YvQEwhiPhr%2Fn3XkCAhNSGOaIECJCMsyGOJgECJEIrvJEkQABIDQIkQXvUjlIFEABSgwCQGgSA1CAApAYBIDUIAKlBgCRoL2aLsjgOASA1ISy2zL07t07fMHry4rXaedK4gRVl9BdBABU0Ql5LjRxnJIgUfhEEqGJk4LfYK0SNBNHCL4IAu7Ac%2BC3WhOCJMARYRCv0X33x2enPePr8lcKWLMvAM8EgIvWh1wh5LbVyTGX49f6Xi%2Fv97eM%2FQmck9M7t5WjwRwZ%2Bi6NC%2FPT57c1%2FE1mCm6M3YCRHgm859FOm26nVOkUmpQB7g%2B8l9EsgwzZhS9sl9gTfe%2Bj3UGTY0%2F4UorZBKSoAwb%2FK%2F%2Fv6Zux2WCC0AFvBzxR6uEzIsiayHn6CL%2FL9m48P%2F5%2BIbVC4CkDw21GOrebivNGEWg5N%2BPvgeWnInBAmE%2Fxj1LQ%2FhR%2F%2FfHnlz96rgfsWaCn8BL8P9%2B7ceutZAtctEOG3geeWyKW5tDz1nGl%2FCvM2aIq3auBqY0UY9c%2BiIcAvn%2FwtIsvLKzxJ4KoFIvy2WDrunloiNwIQ%2FvNojP7zz%2FEugYtSdelgEvzjaAkg8r4NmnKpJbLeDpmvAITfD5fOi%2FVKYFoAwq%2BH5ui%2F9nneJDArAOH3iycJTApA%2BP3jRQJzAhD%2BOHiQwJQAhL8N2v3%2Fkc%2B1LoEZAQh%2FXCxLYEaAOYQ%2FFlbPpwkBrIwGEWnV%2Fmh8voXzPlwAWp88WGyFhgpA%2BPNhTYLhFWAK4deldftT%2B3ssnedhAowufWCLUXkYslKP1keHnx8%2BW%2F3579%2Fc77QlIl%2F%2F9nj15z98d%2Ffa31lYPWpCAMJ%2FjK3gi%2FQNf2FLApHrIswl6C1A9xaI8J9jT%2FgtM9%2F%2B%2Bfnv3Qp1tY3W5xzewz9lWglGtkJDZ4EI%2F34ihV%2Fk6v6MzEE3AZj1qSda%2BAtr%2B9UrL8MqAKM%2FTBmVhy4CcOFbT9TRv7DWCvWoAqbuBAP0prkAjP5whN5VgAoAqWkqAKM%2F1NCzClABIDXNBGDeX4dLi8gisXf%2FWuWpWwWg%2FYEj9MpLEwEY%2FXWJWgWO7leLXHWpAIz%2B54kmwZ796ZEbLoIdEUUCS%2FuhLgDtT1sshaeGs9uvnS%2F1Ndee5%2F4fPVv%2B8rcHd28P3Y5Lv9%2FTOqEzwW%2F51BgCyHrw57QUYc929BTRCm4E8PjE15HwF7RDaGEbLNPyibGmAlgOf03o5miE8Mx2ZJZASwBmgSA1KQXQGP01Pmf0%2FwdFAby0P9qhIYR9aLVCNGUFsICVKpSdVAK0Cgsh9EsqAQDmqAjgpf8H37S4DqACQGoQYBBaN7Ey3QxrAQJAahBgIGdHb0b%2F86QSoFVgCKJfUglgkVp5kE6H0yvqPE6Bat640gwizwPsQ3NlaMoKYHUG5sHd24ufufYzqOfm6A2A6xD0fqQVoISMp7Fyk7IFmnI0zIQ%2FFmkrwJQ91WBP8Pe%2BzQHsgAATasO6Jk75GSLYJH0LdJa91xA8M2ATBDjB0VAjgT0QAFKDAJXUjuZUAVtwEWwUZpT6gADGYEapL7RAA1gKOTNK%2FaECDOLRs5dXRvKaGaUzlYAW6x0pl0NrofWC3d4vyNX8HoQRIrEcOhC925mt33ekDVtr5by0aacFmNt36V3u0I4jQdO6xhh5raL9mnQqQBK07lpHu%2FuNAJVYP7FTtG7aRbz5hwCQGgQIjtaXcET9Mg8EcE7GuXtNEABSo3In%2BMmL1zemN8SePn%2FV7YZY5juaWfaz0OKbIt0uhci%2BaCzyvvXEZQtkYdFYz5dinfndWi%2FgjfoiX3cCRLsRM4e3w%2FXF3TfFW3uRlZVvnN9C67iNOv58U7zYvBPppTXQegFYtBeJuRLAKl5eca51jdHiWmUUTVsgEd02qPe6%2BaMc2b7R4dCaPu4xDX1phbFWC6QqgEjb6wDrAhQ0HziBdv2%2FiOP7AJYh5H5ofg2g%2BYCMl14b9Gj9gJW6AJrlCWCOdr7czQJFm4aDsTQZrVvPBonE%2FEI5Lp6v0nL2p9CsXen1upQIq0E9TZ%2F2pOXsT6GbACK53hm0F2tLO6zQY%2FQXaSiASO6XZm3hZQ3RKHqM%2FiIOL4IBNGkqAC%2FNuozW4jxvS7330mv0F6ECdEc7tFEl6EVzAagCcISeo78IFaArrUZrqkA9XQSgCsAeeo%2F%2BIgMrABLAlFF56CYAi%2BTgCL3yMvQagCoAImNz0FUAqgDsoWdOulcALohhyogL3ykmpkGzSNBq7Y7XNUEWzvsQAS5ZbuFgQD96rfbcYlgFyHo90OKdohEYlQcTLVAhSxXQCq3X8Fs6z0MFoBXKh5XWp2CiDcn89FimJ8KshV%2FESAs0%2BiCMJPNbLiyc9%2BEbUMhcBQqR3wphcfQXMSSACBJExWr4RYy0QAUuiuNhOfwixgQQQYJIWA%2B%2FiEEBRJAgAh7CL2JUABEk8IyX8IsYFkAECTziKfwixgUQQQJPeAu%2FiLFp0DUuTZGKME1qgaUByXr4RRxUgMLSwaQajMVz%2BEUcCSCCBNbwHn4RRy3QlKV2SISWqAdrA46n8Is4FaDAdUF%2FIoz6U1y1QHNoifoSLfwizitAgZaoLZFanjmuN34OIugSOfgF1y3QnLWTQlt0jAzhFwlWAaZQDerIEvxCuB2asiaBCCJM2aqQEcMvElyAwpYIIjll2NMWRg1%2BIfTOzUGEdxD896TYyTl7RBCJJcPeSYAswS%2Bk2tk5e0UQ8SnDkZmvbMEvpNzpOUdEELEtw9Hp3qzBL6Te%2BTlHRSiMFKL2%2Fkb24Bc4CAvUyjBHQw6tm3iE%2FjockB1oyTACQr8OB6cCy0IQ%2BGNwsBQYKQSBPwcHrzEachByAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJjxHzASZ18YB4PyAAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image%2Fpng%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAa%2F0lEQVR4nO3dPc8kV5kG4Bqw0CYgSw4IJrOcbTSBpSFAbOKMbP8IIT%2BBkD9CRjbJIgIsOZhoM8vZBASWLDZBSGg2sNvT88770VV1qs7zcV0ZaPz2qe7T577rVHX3swWAYf79r3%2B8Pepv%2F%2FRnv3h21N%2BmH5MJYIAjg%2F8uRYARTCKAHc4M%2FrsUAfb4yewBAGQ1M%2FwjPD65KQAAG0QJ3yjjIB%2FbRwArRA5clwRYww4AwI0ih%2F%2ByxB8fsSgAADfIEq5Zxsl8CgAANKQAADwh21l1tvEyhwIA8IisYZp13JxHAQB4QPYQzT5%2BjqUAAEBDCgDAPaqcPVc5DsZTAACgIQUA4I5qZ83VjocxFAAAaEgBALhS9Wy56nGxnQIAAA0pAADQkAIAAA0pAAA%2FqH6dvPrxsY4CAAANKQAA0JACAAANKQAA0JACAAANKQAA0JACAAANKQAA0JACAAANKQAA0JACAPCDn%2F7sF89mj%2BFI1Y%2BPdRQAAGhIAQCAhhQAAGhIAQC4UvU6edXjYjsFAAAaUgAA7qh2tlzteBhDAQCAhhQAgHtUOWuuchyM99HsAQD7vfz047dnP%2BaX33wnWCAxb2AIakaoHyVzWfj3v%2F6R9nVw9s9jTA6YqFLIb5WhHGQsAcKfp5ggcAJBv160YpCpBAh%2FbmGSwGDC%2FjgzS4ECQDUmCewg7Oc7sxRkKAHCn1uZKLCCwI%2Fv6EIQuQQIf9YwWeARAj%2B%2FowpBpCIg%2BNnCpIE7hH5do8tAhBIg%2FNnKxKE9gd%2FXiEIwswQIf%2FYweWhJ6HPX3jJwZhEQ%2FIxgEtGG0OdWe8rAkUVA8DOSyURpXUL%2F888%2BOf0xv%2Fr629Mfc4atZWBkERD8HMGkoqQqwT8j2EerUhTWFoH%2F%2BdV%2FvjcHf%2F2Xv9383%2F71N79673%2F%2F19%2F%2B11rNcCYVZWQN%2FQohv1XWcvBUGbgb%2FiMoAYzm54BJLVPodw76hzz0nEQvBtfzLtpvFsCtFABSih78wn6f%2B56%2FqKXgMhcVAbIxYUklYvAL%2B3kiloI%2F%2FPL5YX%2FbZQBGsgNAeNFCX%2BDHcfe1iFgIICoFgLAiBb%2FQz%2BH6dVIG4HG2kwgnQvAL%2FHrOKARHbv9fuAzAKHYACGN28Av92uwOwPsUAKabGfxCvydlAFwCYKJZwS%2F0ecieMnDG9v%2BFywCMYAeA080IfqHPLewM0IkCwGkEP5lc5o4iQFW2kTjc2cEv9DnKQ2XgzO3%2FC5cB2MsOAIcR%2FFRjV4BKFAAOcVb4C31mcK8AFdhCYijBTzf%2F%2FX%2F%2FMe2xXQZgDzsADCH4AXJRANjljOAX%2BnC%2Fl59%2B%2FNbPELOVicNmR4e%2F4Ce6mdv%2FF7%2F%2F%2B5tFCWALOwCsJvghlst7UhFgDQWAVY4Mf8EP%2B7gkwBomCjcR%2FPC%2BCNv%2FF7%2F%2F%2B5sP%2Fj9FgKf8ZPYAiE%2F4Qz6zf16b%2BFwC4EGCH3JzbwCPMSm411HhL%2FipINL2%2F8V9lwGuKQHcZQeA9wh%2BqMluAHe5B4AfCX%2Boz70BXGiCLMtyzKIg%2BKko4vb%2FxVOXAa7ZCcAlgOYEP%2FTkkgAuATQm%2FAGXBPrS%2FJoa%2FaYX%2FHQQefv%2FYs1lgGt2AvpxCaAZwQ%2FcxyWBflwCaET4A09xSaAPBaAJ4Q%2F7ZNj%2BX5Zl%2BcMvn%2B%2F%2BG0pADy4BFCf4gS1cEqjPDkBhwh%2FYy25AXZpdUSPftIKf7rJs%2F1%2F708%2F%2FuXz19bfD%2Fp6dgHrsABQk%2FIFlGfv%2BtRNQjwJQjPAHrikBPMSWTiGj3pyCH97JuP1%2F8aef%2F%2FO9%2Fz3qkoDLATV4EQtw1g%2FHqVQAlmVcCVgWRSA7lwCSE%2F7AGi4JcKG9JWbLH46V%2Bez%2F4r5dgAuXBHqzA5CU8Af2GvX%2BtxOQkwKQkPAHRlEC%2BlIAkhH%2BcI4K2%2F%2FLcttxKAE9uW6TyIg3l%2BCH21QpAMvy%2BH0Ad424L8A9ATnYAUhC%2BANnGLFO2AnIQQFIQPjDuSqd%2FS%2FL%2BuNRAnpQAIIT%2FsAMSkB9CkBgwh%2BYSQmoTQEISvjDHNW2%2Fy%2B2HpcSUJcCEJDwByJRAmpSAIIR%2FkBESkA9CkAgwh%2Fmqrr9f7H3%2BJSAWhSAIIQ%2FkIESUIcCEIDwBzJRAmpQACYT%2FhBD9e3%2Fi1HHqQTkpwBMJPyBzJSA3BSAxIQ%2FMJt1KC8FYJK9rdebDsbpsv1%2FMfp4965HdgHmUAAmEP5ANUpAPgrAyYQ%2FUJUSkIsCcCLhD%2FF02%2F6%2FOOq4lYA8FICTCH%2BgCyUgBwXgBMIf6EYJiE8BCE74w3G6bv9fHH381q%2FYFICD7Wmx3jxAdnvWMbsAx1IADiT8AZSAqBSAgwh%2FiK379v%2FFWc%2BDEhCPAgAADSkAB3D2D%2FAhuwCxKACDCX%2BIz%2Fb%2F%2B858PpSAOBSAgYQ%2FwNOUgBgUgACEP9CNdW8%2BBWAQrRRysP1%2Fv0zPi%2FV2DAVgAFv%2FAOu5FDCXArCT8AfYTgmYRwGYRPjD%2BTJtc88w6%2FmxHs6hAOygfQLMZR3eTgHYyNY%2FwDguBZxPATiZ8Ic5bP%2FfZubzZH08lwKwwda2aXIDPG7rOmkXYL2PZg8gG5MMzvXHP78e8nf%2B%2BptfDfk7HYx6zn%2F32xdD%2Fs6tXn768dsvv%2Fnu2akPmpgnaiVn%2F3CsUeFzTfiv9%2Bu%2F%2FG3431xTCL76%2BttNj6EA3M4TtYLwh%2BMcEfwXCsB6RxSAi1uLgBJwLE%2FSjdz1D8c4MviJ7akisLUALIsScAs3AR5M%2BMPDhH9vT73%2B1s9jaUg3sPUPYwl%2B7npsN8ClgGPYAXiC8IexhD%2F3eWxe%2BGjgMRQA4DTCn8eYH%2BdSAB7h7B%2FGsbhzi4fmiV2A8RQA4HDCnzXMl3MoAA9w9g9jWMzZ4r55YxdgLAVgIOEPcCzr7DgKwD20RRjD2T97jJw%2F1vUPKQB32PqHMYQ%2FI7gUcBwFAAAaUgCuOPuHMZz9M5JdgGMoADsJf4A5rL%2F7KAA%2F0AphDGf%2FHMENgeMpADtonwBzWYe3UwAWbRCgG%2Bu%2BArCZ1gkQg%2FV4m%2FYFQAuEcVz%2F50ij51f39b99AdhC2wSIxbq8XusCsKX9mWQAMW1ZnzvvArQuAADQVdsC4OwfoB67ALdrWwAAoLOWBcDZP0BddgFu07IAAEB37QqAs3%2BA%2BuwCPK1dAQAAmhUAZ%2F9wrN%2F99sXsIVDY2vllF%2BBxrQoAAPA9BQAAGmpTAGz%2FA%2FTjMsDD2hQA4BzuA%2BAI5tV4LQqAs3%2BAvuwC3K9FAQDO5WyNkcynY5QvAM7%2BAbAL8KHyBQCYw1kbI5hHx1EAgMNYvNnD%2FDlW6QJg%2Bx%2BAC5cB3le6AADzOYtjC%2FPmeArAFWf%2FcAyLOWscOV%2Bs8%2B%2BULQCVt20gIyWAW0ScJ1XzpGwBAOKJuLgTh%2FlxrpIFwM1%2FEJdFnvucOS%2FcDPi9j2YPAOjnstj%2F8c%2BvJ4%2BE2RTCeUruAKzl7B%2FmsPj3NvP1t%2B4vy7PZAxjN9j8c69XrNzf%2F2y9ePL%2F539oN6CNK8fvq629X%2FzdffvNdmdx0CQB40prQf%2Bi%2Fe6oMuCxQX5Tg53tlmszF2h0AZ%2F81HXWW2snW0L%2BFnYEeMgT%2B2l2ASjsAZQ5kWWz%2FdzYyrLoXgiOD%2F67uzzXzdb4M4BIAaR0VVGu2ras5M%2Fwvj9ftOYYoSrSYC9v%2FPZwdUsvSowjMeF4vOjy%2FxNX1MkCJg1gW2%2F8dzAyoi4pBFeF5vaj4%2FBJf18sAvgeAFKKEVJRxjBLteKKNByprWwCc%2FecRLRSijWerqMcRdVzU1TUP2hYA4nv1%2Bk3YMIg8tltEH3v08UEFJQpAxR9p6C5LAGQZJzBWhdwpUQDW6rrdk0W2UDXeY2QZJzV0zIWWBYC4si76WcadZZwX2cYLmaQvABW2Yfhe9sU%2B%2Bvijj%2B8hWcdNfdnzJ30BAADWa1cAOl7nyaDKWV7U44g6rltlHz85dMuHdgWAeKot7tWOB6gpdQHIfv2FumFZ9biA92XOodQFYK1u2zuwLHXKSJXjILZOOdGqABBL9QW9%2BvEBuSkAANBQ2gKQ%2BboLfc6OZx%2Fn7McfrdrxUEPWPEpbANbqdF0HgO265EWbAgAAvKMAcLpu27jdjhfIQQEAgIZSFoCsN1wAUFPGXEpZANbqckMHAGN0yI0WBYA4ul4P73rcQFwKAAA0pAAAQEPpCkDGGy0AqC9bPqUrAGt1uJEDHvLFi%2BezhzBUteMhtur5Ub4AAAAfUgAAoCEFAIqrsm1e5TggCgUAABpKVQCy3WEJQC%2BZcipVAVir%2Bh2ccKvs2%2BfZx09elXOkdAEgnq4LedfjBuJSAKCJrCUk67ghOgUAGskWptnGC5koANBMllDNMk7ISgHgdN0W9m7HC%2BSQpgBk%2BmgFRBe9lEQfHzwmS16lKQBrVf7oBowQNWSjjou%2BquZJ2QJAbF0W%2BejHGW180cYDlX00ewDAXJfQffX6zfQxAOexA8A01Rf9bMc3a7zZnieoQgEAfnR2GAt%2FmEcBYKqqAZD5uL548fzw8Z%2FxGMDj3APAdF%2B8eD71%2BvNoVYLt%2BjhGvD5VnheoQgEghColoGrIbS0DVZ8PqEABAFYR6lCDewAII3uwZB8%2F0EuKArD2axWrfmtTB1lDNOu4gduszZUMXwecogDQS7YwzTZegGVRAAgqS6hmGSfAXW4CJKwIX1H7EMEPZGcHgPCihW208QBsoQCQQpTQjTIOgL1cAiCNmZcEBD9QjQJAOmcWgSOD%2F5bxKx7AURQA0hr9XfX3%2Fd3R1o7z%2Bt8rA8BICgAl3A3HaN9XP6KgXP6GIgCMoABQUqSQHH2p4tXrN6GOD8hJAYCDHHmPgt0AYC8fA4QDnPVJhYhfkgTkoADAYGeHshIAbKEAwECzwlgJANZSAACgIQUABpl9Fj778YFcFAAYIEr4RhkHEJ8CAAANKQCwU7Sz7mjjAWJSAACgId8ECAzh1w0hFwUAdoi63X7W7wX4dUPISwEAVhlVepQBmMs9AMDNjtrxiLqTApXZAQCedEZA%2B4VDOJcdAOBRftwIalIAoKgRQerHjaAulwCgsD3b6rND%2BKxPMozgI5Bk9Gz2AG718tOP3675959%2F9slRQ4EfzQ7JNdYEUKTjihqce56jqMfEw776%2BttV%2F%2F7Lb74Ln68uAUATr16%2FuSm0IoX%2FssQcz94xjfgbsJcCADtkPJMTPNuNfu68FsykAEBDDwVP1ECKMC7fgUA1bgKEpu7eZBc9iGbeFHj0cxPhhkc3MvZjBwB2yrwoRg%2F9CM56jma8Fpd7EW597LX%2FntgUAGjOYv6wql%2BC5EZGlsXHAGEYi%2BE5ztpxmfl6HnWMRx5T5p2wW%2FgYIPCg6gtgJ7PL3BGPf8Z9DOTiJkCAws4MZj%2FolEvZHYC12zVADl3OZP2WQxxV8yRNAchwPQUgitkhPPvxZ8qSV2kKAETXecED8lEAAH4QrcRtHU%2BU44gyDu6nAAAsccNq7biiHUe08fCOAgADWORyi%2F76RR8fOSkAAEVELQpRx9Vd6QJQ9aMbwDhZwinLOKupnCOpCkCWj1bQi4WZCKLPw%2BjjGyVTTqUqAAAjv2UuWyhlGy%2BxKQAA0JACAJBclp2BLOPsQgEA0vAjMzBO%2BQJQ%2BQ5OYLusZ6NZx51R9fxIVwAy3WEJQB%2FZ8ildAQB6sv0PYykAQHjCH8ZTAACgoY9mD%2BAMX3397fL5Z5%2FMHkZot9xY5CyMGcw7Zqh%2BA%2BCyJC0AX37z3bOXn378dvY4stvzM6MW5Xe%2BePHcndkHMc%2FIItsNgMviEkBLr16%2F2R1YI%2F4Gsc0O39mPn0mW5yrLOLtQAJoZHdpKQG2zFmxBAcdTAJo48ozdbkC9wLo%2BnrOP7azHy%2FqaZR038bQpAB1u6HjIWeHcvQRU9sWL54cHzxmPUVn05y76%2BK51yYu0BSDjDRcznB3KSkBtRy3imcIB7sqaR2kLAE%2BbFcZdS0CVEHvqOC5n6nuPd9Tf4Z2oz2XUcXWX8mOAQAzXC3vG75LI9hHOaM8fuaXctrjY8l0AXb4QKMKi1nWxivDcb9XxNcv0et36%2BkQ6pmxzasv1f5cAJsj6pB8typs%2FyjjOlm3Bu8g67r2yHPeacUY5pijjOFLmHEpdAACAbdoVgOof74h21h1tPGfJduaTbbyjRT%2F%2BLeObfUyzH3%2BL6vlwV7sCAGfJsgBmGefRoj4Pe8blmxx5TPoCkPn6C%2FVFXwijj%2B9s0Z6PEeM586OW3T7WmT1%2F0hcA3om63R51XGeJuiBGHRfHOOObHMmlZQHodp2H%2BaItjtHGE0mU5%2BaIcRxxhl7lrL9jLqTevri29jsBKn4fQOQz7QoLxAgRXiOvxe1mvF5nvj57jq%2FaPFpbALJv%2Fy%2BLbwKEU10WzerBUsXZ3xQ485cXM36TI%2FukbzAXvhUwxtnlQywcH6ocLNWc8Vp5jebp9O1%2F1%2BwAwCRn7AYIlTGOfK28RsxSpgB8%2Bc13z7bsAsBsa7dh1%2Fw9xhpZBLxOeVU4%2B1%2BWQgVgi6%2B%2B%2FrbcZQBy21oGhMm57j7frp%2Fn1fHu%2F4vWBQAiExh5eK3IqNT3AFTZltkq6iIUdVwAa1XKmVIFYIvO2z8AnXVf%2F9sXAADoqFwBqLQ9s0W07fZo4wHYqlq%2BlCsAW3TfBgLoxrqvAJQU5aw7yjgA%2BFDJArBlm6ZaG5wdvrMfH%2BAhXb%2F6966SBQAAeFzZAlCxra016yzc2T9QSdU8KXlQF34h8Ht%2BdY6RfEUxmdn%2Bf8dXATdw1m%2BaW%2Bxr2jN37v635gjEUbLVXLML8D4%2FZ8otFEYqcvb%2FvrL3AHC%2F0YuuRbyWV6%2FfnHbJ6MzHAj7kEkBDI37TXPDXMjOIL49tTsG5ym5tXHMZ4Gl%2Bz7yvSGfh5hhHsf3%2FITsALMti4e0qUvgvy%2FfjMRfhHKXbzTW7APBOtOC%2FjyLAKM7%2B7%2BcmQGgmQ%2FgvS55xQlZtCoDfB4B8oZptvMTj7P9hbQoAdJc1TLOOG6JTAKCB7CGaffwQUasC4DIAQB%2B2%2Fx%2FXqgBAR1XOnqscB0TRrgDYBaCTaqFZ7Xg4jrP%2Fp7UrANBF1bCselxwtpYFwC4AQF3O%2Fm%2FTsgBAddXPkqsfH5yhbQGwCwBQj7P%2F27UtAFBVl7PjLscJR2ldAOwCANTh7H%2Bd1gVgKyUAIBbr8nrtC0Dn9kc93bbFux0vY3Vf%2F9sXgK20TYAYrMfbKACLFgjQjXVfAdhF6wSYyzq8nQLwA22Q7LpeD%2B963Gxnvf%2BeArCT9gkwh%2FV3HwXgytZWaBICnGvruuvs%2Fx0FAAAaUgDusAsAEJuz%2FzEUgHuYJAC1WNc%2FpAAMZBcA4FjW2XEUgAe4FAAQi63%2FsRQAAGhIAXiEXQCAGJz9j6cAAEBDCsAT7AKQxRcvns8ewhRdj7sTZ%2F%2FHUABuoAQAzCH8j6MAHEwJANjG%2BnksBeBG2iRADtbr2ygAK7gUQHTdrod3O95ObP0fTwE4iRIAcBvr5TkUgJW0S4CYrM%2FrKAAbuBRAZF22xbscZze2%2Fs%2BjAJxMCQC4n%2FXxXArARnvapknO0aqfHVc%2Fvo72rIvO%2FrdRAHYw6QDmsg5vpwBMYheAo1U9S656XJ1ZD%2BdQAHZyKYDIqoVltePB1v9MCsAASgCRVQnNKsfBO8J%2FLgVgEJMR4BzW2zEUgADsAnC07GfP2cfPh6x78ykAA7kUQGRZQzTruHmYrf8YFIDBlAAiyxam2cbL04R%2FHArAAZQAIssSqlnGye2EfywfzR4AcL5LuL56%2FWbySD4k%2BOEcdgAOYheADKKFbbTxMI6z%2F3gUgAMpAWQQJXSjjIPxhH9MntgTvPz047db%2F9vPP%2Ftk5FDgUTMuCQj%2B2oR%2FXJ7cE%2BwpAMuiBHC%2BM4qA4K9v706mAnAsT%2B5JlACyGlkGhH4fwj8%2BT%2FCJlAAqWFMIBH5Pwj8HT%2FLJlACgMuGfh08BnGzv5PbpACAq4Z%2BLAjCBEgBUI%2FzzUQAmUQKAKoR%2FTgpAYkoAMJt1KC8FYKIRrdebD5hlxPrj7H8eBWAyJQDISPjnpwAEoAQAmQj%2FGhSAIJQAIAPhX4cCEIgSAEQm%2FGtRAIJRAoCIhH89CkBASgAQifCvSQEISgkAIhD%2BdSkAgSkBwEzCvzYFIDglAJhB%2BNenACSgBABnEv49KABJKAHAGYR%2FH16kZF5%2B%2BvHbEX%2Fn888%2BGfFngCJGnSAI%2FzzsACQz6s1lNwC4EP49KQAJKQHAKMK%2FLwUgKSUA2Ev49%2BZFS27UPQHL4r4A6GJk8Rf%2BedkBSG7km89uANQn%2FLnw4hXiEwLAY2z5c82LWIxLAsBdzvq5j0sAxbgkAFwT%2FjxEAShICQCWRfjzOC9oYSMvByyLSwKQxejiLvxrsgNQ2Og3rd0AiE%2F4cysvbBN2A6A2wc9adgCasBsAdQl%2FtlAAGlECoB7hz1Ze6KZcEoDcBD97ecEbG10ClkURgKMdsfMm%2FHtyCaCxI970LgvAcYQ%2FI3nhWZbFbgBEJvg5ggnAj44oAcuiCMBWR%2B2oCX%2BWxSUArhy1KLgsAOsJf45mInAvuwEwh%2BDnLCYEDzqqBCyLIgB3HblTJvy5j0nBkxQBOI7gZxb3APCkIxcR9wfQmfBnJhOEVewGwH6CnwhMFFY7sgQsiyJAXUfveAl%2F1jBZ2EwRgNsIfiIyadjl6BKwLIoAeZ1xj4vwZysThyHOKALLogwQ31k3tgp%2B9jKBGEoRoCvBTzYmEodQBOhC8JOVCcVhzioBF8oAZzn7%2ByuEP0cwqTicIkAVgp9KTC5Oc3YRWBZlgP1mfFul4OcMJhmnUwTIQPBTncnGNDOKwLIoAzxs1m9TCH5mMOmYblYRWBZlgLk%2FSCX4mcnkI4yZRWBZlIFOZv8KpeAnApOQcGYXgWVRBiqaHfrLIviJxWQkrAhF4EIhyCdC4F8IfiIyKQkvUhFYFmUgskihvyyCn9hMTlKJVgaWRSGYKVrgL4vQJw8TlZQiFoFrSsF4EcP%2BmuAnGxOW1KIXgWtKwe2ih%2F01wU9WJi5lZCoD1zoXg0xBf03oU4FJTElZy8BdFcpB1pC%2FS%2BhTjQlNaVWKwFNmFIUqwf4UwU9VJjZtdCkD7Cf06cAkpyVlgLuEPt2Y8LSnDPQl9OnM5Ic7FIK6BD68480Aj1AG8hP6cD9vDFhBIYhP4MNtvFFgB4VgPoEP23jjwGBKwXGEPYzjzQQnUArWE%2FZwLG8wmEgxEPQwizceBFWpHAh5iMebEgqYURaEOgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAef4fLrJsYt5gtJ0AAAAASUVORK5CYII%3D%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image%2Fpng%22%7D%5D%7D">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+ font-family:Georgia,'Times New Roman',serif;
+ color:#3b2a17;
+ background:#f3e9d2 repeating-linear-gradient(90deg,rgba(120,90,50,.05) 0 2px,transparent 2px 26px);
+}
+.hidden{display:none!important}
+#banner{position:fixed;top:0;left:0;right:0;z-index:200;background:#f7ead2;border-bottom:2px solid #7a5430;padding:8px 14px;text-align:center;font-size:14px}
+#banner .x{float:right;cursor:pointer;font-weight:bold;padding:0 6px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+.flake{position:absolute;top:-12px;background:#fff;border-radius:50%;box-shadow:0 0 4px rgba(255,255,255,.9);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+#slots{max-width:660px;margin:40px auto;padding:0 14px}
+#slots h1{transform:rotate(-1.5deg);letter-spacing:1px;font-size:32px;text-align:center}
+.sub{text-align:center;font-style:italic;margin-top:6px;opacity:.75}
+.slotgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.slotcard{background:#fffaf0;border:2px solid #6b4a2b;border-radius:14px 20px 12px 22px/20px 12px 22px 14px;padding:14px;box-shadow:3px 4px 0 rgba(90,60,30,.15)}
+.slotname{font-size:20px;font-weight:bold}
+.slotmode{font-style:italic;opacity:.75;margin:2px 0 8px}
+.bar{height:10px;background:#e8dcc2;border:1px solid #6b4a2b;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:#7a9e4f}
+.slotline{font-size:14px}
+.srow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:14px;background:#f7ead2;border:2px solid #7a5430;border-radius:10px 16px 9px 18px/16px 9px 18px 10px;padding:6px 14px;cursor:pointer;color:#3b2a17;box-shadow:2px 3px 0 rgba(90,60,30,.2);transition:transform .08s;user-select:none}
+.btn:active{transform:translate(1px,2px);box-shadow:none}
+.btn.small{font-size:12px;padding:4px 10px}
+.btn.quant{background:#efe3f7;border-color:#7d5ba6}
+#game{max-width:1100px;margin:0 auto;padding:0 12px 40px}
+#nav{position:sticky;top:0;z-index:100;display:flex;gap:6px;overflow-x:auto;background:rgba(243,233,210,.96);padding:10px 4px;border-bottom:2px dashed #7a5430;-webkit-overflow-scrolling:touch}
+.navbtn{white-space:nowrap;flex:0 0 auto}
+.navbtn.active{background:#6b4423;color:#fff3df;border-color:#4c2f13}
+#main{display:flex;gap:18px;align-items:flex-start;margin-top:14px;flex-wrap:wrap}
+#left{flex:1 1 380px;min-width:300px}
+#right{flex:0 0 340px;text-align:center;position:relative}
+.panel{display:none}
+.panel.active{display:block}
+.panelbox{background:#fffaf0;border:2px solid #6b4a2b;border-radius:12px 22px 10px 24px/22px 10px 24px 12px;padding:16px;box-shadow:3px 4px 0 rgba(90,60,30,.15);margin-bottom:14px}
+.panel h2{font-size:20px;transform:rotate(-1deg);margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 6px;border-bottom:1px dashed #b09a75;position:relative}
+.row.socked{padding-left:34px}
+.rowl{flex:1;min-width:0}
+.rname{font-weight:bold}
+.rdesc{font-size:13px;opacity:.8}
+.rcount{font-size:13px;color:#8a6a42}
+.rowr{text-align:right;flex:0 0 auto}
+.rprice{font-weight:bold;font-size:14px;margin-bottom:4px}
+.price-ok{color:#5d8a3c}
+.price-no{color:#b07a45}
+.bestmark{color:#2f7d32;font-size:11px;font-weight:bold;letter-spacing:.5px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.row.maxed .btn{background:#8a6a42;color:#fff3df;border-color:#4c2f13}
+.row.maxed{box-shadow:0 0 12px 3px rgba(255,255,255,.95),0 0 0 2px #fdfaf2 inset}
+.sock{width:16px;height:22px;background:#c0392b;border-radius:3px 3px 7px 7px;position:absolute;left:8px;top:10px;transform-origin:top center;animation:swing 2.6s ease-in-out infinite}
+.sock::before{content:'';position:absolute;top:-3px;left:-1px;right:-1px;height:5px;background:#fff;border-radius:3px}
+.sock::after{content:'';position:absolute;bottom:3px;left:-6px;width:10px;height:8px;background:#c0392b;border-radius:4px}
+@keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+#hud{font-size:34px;font-weight:bold}
+#huds{opacity:.8;font-size:14px}
+#cookie{position:relative;width:230px;height:230px;margin:16px auto 6px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#cookie .cbody{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a5228,#5a3a1c 55%,#42290f 100%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.35),inset 6px 8px 12px rgba(255,230,190,.18),0 10px 22px rgba(40,20,5,.35)}
+#cookie.boing{animation:boing .45s ease}
+@keyframes boing{0%{transform:scale(1,1)}30%{transform:scale(1.09,.85)}55%{transform:scale(.94,1.07)}75%{transform:scale(1.03,.97)}100%{transform:scale(1,1)}}
+.chip{position:absolute;background:radial-gradient(circle at 35% 30%,#33200e,#1d0f05);border-radius:46% 54% 50% 48%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.6),inset 1px 1px 1px rgba(255,255,255,.14)}
+.santa{position:absolute;top:-4%;left:16%;width:54%;height:46%;transform:rotate(-14deg);pointer-events:none;z-index:3}
+.santa .cone{position:absolute;left:16%;top:6%;width:68%;height:76%;background:#c0392b;clip-path:polygon(50% 0,4% 100%,96% 100%)}
+.santa .brim{position:absolute;left:4%;bottom:0;width:92%;height:22%;background:#fdfaf2;border-radius:10px;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.santa .pom{position:absolute;left:38%;top:-4%;width:26%;height:24%;background:#fdfaf2;border-radius:50%;box-shadow:0 2px 3px rgba(0,0,0,.2)}
+#trophy{position:fixed;top:60px;right:14px;z-index:150;width:52px;height:56px;cursor:pointer;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+#trophy .bowl{position:absolute;left:10%;top:6%;width:80%;height:50%;background:linear-gradient(#f4d03f,#c9962a);border-radius:8% 8% 45% 45%/8% 8% 70% 70%;border:2px solid #8a6a12}
+#trophy .stem{position:absolute;left:44%;top:56%;width:12%;height:22%;background:#c9962a}
+#trophy .base{position:absolute;left:26%;top:78%;width:48%;height:14%;background:#8a6a12;border-radius:3px}
+#trophy .h1{position:absolute;left:-6%;top:12%;width:22%;height:24%;border:4px solid #c9962a;border-radius:50%}
+#trophy .h2{position:absolute;right:-6%;top:12%;width:22%;height:24%;border:4px solid #c9962a;border-radius:50%}
+#trophy .tip{position:absolute;top:104%;right:0;margin-top:6px;background:#fffaf0;border:2px solid #6b4a2b;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+#trophy:hover .tip{opacity:1}
+#toasts{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#3b2a17;color:#fff3df;padding:8px 16px;border-radius:10px;font-size:14px;max-width:90vw;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:opacity .4s}
+.toast.gone{opacity:0}
+.float{position:fixed;font-weight:bold;color:#5d8a3c;font-size:18px;pointer-events:none;z-index:250;animation:rise 1s ease-out forwards;text-shadow:0 1px 0 #fff}
+@keyframes rise{to{transform:translateY(-60px);opacity:0}}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#f2b134;box-shadow:0 0 6px #f2b134;pointer-events:none;z-index:260;animation:sparkfly .6s ease-out forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.overlay{position:fixed;inset:0;z-index:400;background:rgba(30,18,8,.6);display:flex;align-items:center;justify-content:center}
+.obox{background:#fffaf0;border:3px solid #6b4a2b;border-radius:16px 26px 14px 28px/26px 14px 28px 16px;max-width:440px;padding:20px;margin:14px;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.obox h3{margin-bottom:8px;transform:rotate(-1deg)}
+.obox p{font-size:14px;line-height:1.5}
+.orow{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qitem{padding:8px 6px;border-bottom:1px dashed #b09a75}
+.qitem.done{color:#5d8a3c}
+.qitem .qdot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #8a6a42;margin-right:8px}
+.qitem.done .qdot{background:#5d8a3c;border-color:#5d8a3c}
+.dentry{font-style:italic;font-size:14px;padding:8px 6px;border-bottom:1px dashed #b09a75;line-height:1.5}
+.advbtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#advtitle{font-size:18px;font-weight:bold;margin-bottom:6px}
+#advtext{font-size:14px;line-height:1.5;font-style:italic}
+.notice{font-size:13px;opacity:.75;font-style:italic;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="banner" class="hidden"></div>
+<div id="snow"></div>
+<div id="slots"></div>
+<div id="game" class="hidden">
+  <nav id="nav">
+    <button class="btn navbtn active" data-panel="shop">Лавка</button>
+    <button class="btn navbtn" data-panel="altar">Алтарь</button>
+    <button class="btn navbtn" data-panel="rebirth">Перерождение</button>
+    <button class="btn navbtn" data-panel="adventure">Приключение</button>
+    <button class="btn navbtn" data-panel="diary">Дневник</button>
+    <button class="btn navbtn" data-panel="quests">Квесты</button>
+    <button class="btn navbtn" data-panel="menu">Меню</button>
+    <button class="btn navbtn hidden" id="btn-install">Установить</button>
+  </nav>
+  <div id="main">
+    <div id="left">
+      <section id="p-shop" class="panel active"><div class="panelbox"><h2>Лавка бабушки Агаты</h2><div id="shoplist"></div></div></section>
+      <section id="p-altar" class="panel"><div class="panelbox"><h2>Алтарь токов</h2><div id="tokline"></div><div id="altarlist"></div></div></section>
+      <section id="p-rebirth" class="panel"><div class="panelbox"><h2>Перерождение</h2><div id="rebinfo"></div><div class="advbtns"><button class="btn" data-reb="1">Переродиться</button></div><div id="quantbox" class="hidden advbtns" style="margin-top:10px"><button class="btn quant" data-quant="1">Квантовый скачок</button></div></div></section>
+      <section id="p-adventure" class="panel"><div class="panelbox"><h2>Приключение</h2><div id="advtitle"></div><div id="advtext"></div><div id="advbtns" class="advbtns"></div></div></section>
+      <section id="p-diary" class="panel"><div class="panelbox"><h2>Дневник бабушки Агаты</h2><div id="diarylist"></div></div></section>
+      <section id="p-quests" class="panel"><div class="panelbox"><h2>Сюжетные квесты</h2><div id="questpct"></div><div id="questlist"></div></div></section>
+      <section id="p-menu" class="panel"><div class="panelbox"><h2>Меню</h2><div class="advbtns"><button class="btn" data-menu="slots">Вернуться к слотам</button><button class="btn" data-menu="reset">Сбросить этот слот</button></div><p class="notice">Игра сохраняется автоматически. Чтобы поставить иконку на рабочий стол или телефон, нажмите «Установить» в верхней панели (или «Добавить на экран Домой» в меню браузера). Игра откроется отдельным окном без адресной строки и работает без интернета.</p></div></section>
+    </div>
+    <div id="right">
+      <div id="hud">0</div>
+      <div id="huds"></div>
+      <div id="cookie"><div class="cbody"></div><div class="santa"><div class="cone"></div><div class="brim"></div><div class="pom"></div></div></div>
+    </div>
+  </div>
+</div>
+<div id="trophy" class="hidden"><div class="h1"></div><div class="h2"></div><div class="bowl"></div><div class="stem"></div><div class="base"></div><div class="tip">За долгую службу бабушке Агате</div></div>
+<div id="toasts"></div>
+<div id="tutorial" class="overlay hidden"></div>
+<div id="share" class="overlay hidden"></div>
+<script>
+
+'use strict';
+/* ===================== утилиты ===================== */
+var $=function(q){return document.querySelector(q);};
+var $$=function(q){return document.querySelectorAll(q);};
+var SUF=['',' тыс.',' млн',' млрд',' трлн',' квдр',' квнт',' скст',' спт'];
+function fmt(n){n=Math.floor(n);if(n<1000)return String(n);var t=0,m=n;while(m>=1000&&t<SUF.length-1){m/=1000;t++;}var s=m>=100?Math.floor(m):Math.floor(m*10)/10;return String(s).replace('.',',')+SUF[t];}
+function toast(msg){var box=$('#toasts');var el=document.createElement('div');el.className='toast';el.textContent=msg;box.appendChild(el);setTimeout(function(){el.classList.add('gone');setTimeout(function(){el.remove();},400);},3200);}
+function sparks(btn){var r=btn.getBoundingClientRect();for(var i=0;i<7;i++){var s=document.createElement('span');s.className='spark';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';var a=Math.random()*6.283,d=30+Math.random()*44;s.style.setProperty('--dx',(Math.cos(a)*d)+'px');s.style.setProperty('--dy',(Math.sin(a)*d-22)+'px');document.body.appendChild(s);setTimeout(function(e){e.remove();},650,s);}}
+function floatText(x,y,txt){var el=document.createElement('span');el.className='float';el.textContent=txt;el.style.left=(x-20)+'px';el.style.top=(y-24)+'px';document.body.appendChild(el);setTimeout(function(e){e.remove();},1000,el);}
+
+/* ===================== данные ===================== */
+var BUILDINGS=[
+ {id:'click',name:'Сила клика',desc:'+1 печенька за клик',base:10,mult:1.30},
+ {id:'cursor',name:'Печник-курсор',desc:'+0,2 печеньки в секунду',base:50,mult:1.20},
+ {id:'granny',name:'Бабушка',desc:'+1 печенька в секунду',base:300,mult:1.20},
+ {id:'farm',name:'Печная ферма',desc:'+8 печенек в секунду',base:2000,mult:1.20},
+ {id:'factory',name:'Кондитерский завод',desc:'+50 печенек в секунду',base:15000,mult:1.20},
+ {id:'portal',name:'Портал в Печенье-измерение',desc:'+300 печенек в секунду',base:100000,mult:1.20}
+];
+var SOCKS={granny:1,farm:1,factory:1};
+var ALTAR=[
+ {id:'fingers',name:'Крепкие пальцы',desc:'+2 к силе клика за уровень',base:5,mult:1.5,max:50},
+ {id:'magic',name:'Печная магия',desc:'+25% ко всему доходу за уровень',base:8,mult:1.5,max:50},
+ {id:'auto',name:'Автоматизация',desc:'+10% к доходу автокликеров за уровень',base:10,mult:1.5,max:50},
+ {id:'gold',name:'Золотая крошка',desc:'шанс 5% двойного клика за уровень',base:12,mult:1.5,max:10},
+ {id:'hands',name:'Быстрые руки',desc:'зажатие кликает на 20% быстрее за уровень',base:15,mult:1.5,max:10},
+ {id:'legacy',name:'Наследие',desc:'старт после перерождения с 1000 печенек за уровень',base:20,mult:1.5,max:20},
+ {id:'offline',name:'Бесконечный запас',desc:'оффлайн-доход 10% пекарни в час за уровень (до 1 часа)',base:25,mult:1.5,max:10}
+];
+var DIARY=[
+ {at:50,t:'Запись первая. Внучек, если печь перешла к тебе, значит, я ушла к бабушкам по прямой линии. Не бойся печки: она кусается только за сковородку.'},
+ {at:1000,t:'Запись вторая. Первая сотня испечённого — это ещё не пекарня, но уже характер. У печенек, между прочим, тоже есть характер.'},
+ {at:25000,t:'Запись третья. Курсоры печёт сами себя, и это меня немного тревожит. Если они однажды попросят прибавку — не соглашайся.'},
+ {at:500000,t:'Запись четвёртая. За порталом я слышала хруст. Не тот, что от печенья. Тот, что от любопытства.'},
+ {at:5e6,t:'Запись пятая. Печенье-измерение реально. Я видела его во сне, и во сне у меня было больше печенек, чем у тебя сейчас. Догоняй.'},
+ {at:1e8,t:'Запись шестая. Тёмный Кекс снова подходил к моей печи. Он пахнет корицей и обидой. Корми его, и он станет покорным.'},
+ {at:1e10,t:'Запись седьмая. Если ты дочитал до седьмой записи — ты, возможно, самый упрямый пекарь в истории. Это комплимент.'}
+];
+var QUESTS=[
+ {name:'Первая партия',desc:'Испеките 500 печенек за забег',check:function(s){return s.runBaked>=500;}},
+ {name:'Механизация',desc:'Купите 5 автокликеров',check:function(s){return (s.b.cursor+s.b.granny+s.b.farm+s.b.factory+s.b.portal)>=5;}},
+ {name:'Страж портала',desc:'Повстречайте Портального стража',check:function(s){return s.adv.guardMet;}},
+ {name:'Новое начало',desc:'Переродитесь',check:function(s){return s.rebirths>=1;}},
+ {name:'Древняя печь',desc:'Разгадайте загадку печи',check:function(s){return s.adv.riddle||s.adv.friend;}},
+ {name:'Финал приключения',desc:'Дойдите до финала приключения',check:function(s){return s.adv.finished;}},
+ {name:'Сила токов',desc:'Купите уровень в Алтаре токов',check:function(s){for(var k in s.altar){if(s.altar[k]>0)return true;}return false;}},
+ {name:'Сто перерождений',desc:'Наберите 100 перерождений',check:function(s){return s.rebirths>=100;}},
+ {name:'Триста перерождений',desc:'Наберите 300 перерождений',check:function(s){return s.rebirths>=300;}},
+ {name:'Квантовый скачок',desc:'Совершите квантовый скачок',check:function(s){return s.quantum;}}
+];
+var TUT=[
+ {t:'Добро пожаловать в пекарню!',d:'Ты — внучек бабушки Агаты. Она ушла за мукой ещё в прошлом веке и оставила тебе печь, дневник и одну (1) печеньку в наследство. Нажимай на печеньку, чтобы печь новые.'},
+ {t:'Лавка',d:'В лавке можно купить силу клика и автокликеров. Кнопки никогда не блокируются — если денег не хватает, игра честно скажет, сколько нужно ещё. Зелёная метка «выгоднее» показывает самую удачную покупку под твой бюджет.'},
+ {t:'Зажатие',d:'Зажми кнопку мыши на печеньке (или палец на телефоне) — печеньки полетят сами. Правая кнопка тоже работает и меню не откроет.'},
+ {t:'Перерождение',d:'Испеки миллион печенек за забег — и сможешь переродиться. Получишь звёздную крошку (+10% к доходу за каждую) и токи на Алтарь, где вечные улучшения.'},
+ {t:'Дальше — сам',d:'В дневнике бабушки появятся записи, в сюжетном режиме — квесты и приключение за порталом. А на 500 перерождениях ждёт квантовый скачок. Пеки на здоровье!'}
+];
+
+/* ===================== состояние ===================== */
+var SLOT_KEY='cookie_slots_v2';
+function freshSave(mode){return {mode:mode,cookies:0,totalBaked:0,runBaked:0,
+ b:{click:0,cursor:0,granny:0,farm:0,factory:0,portal:0},
+ crumbs:0,tokens:0,
+ altar:{fingers:0,magic:0,auto:0,gold:0,hands:0,legacy:0,offline:0},
+ rebirths:0,quantum:false,questPct:0,
+ adv:{step:0,guardMet:false,riddle:false,friend:false,muffin:false},
+ diarySeen:0,diaryExtra:[],rebirthNote:false,tut:0,lastSeen:Date.now()};}
+var slots=[null,null,null];
+try{var raw=localStorage.getItem(SLOT_KEY);if(raw)slots=JSON.parse(raw);}catch(e){}
+var slotIdx=-1,S=null,shopRows={},altarRows={},tickCount=0,deferredPrompt=null;
+function saveAll(){if(slotIdx>=0&&S){S.lastSeen=Date.now();slots[slotIdx].save=S;slots[slotIdx].mode=S.mode;}try{localStorage.setItem(SLOT_KEY,JSON.stringify(slots));}catch(e){}}
+function saveSoon(){tickCount=5;}
+
+/* ===================== расчёты ===================== */
+function clickPower(){var p=1+S.b.click+2*S.altar.fingers+(S.adv.friend?5:0);return p*(1+0.1*S.crumbs)*(1+0.25*S.altar.magic);}
+function cps(){var prod=0.2*S.b.cursor+1*S.b.granny+8*S.b.farm+50*S.b.factory+300*S.b.portal+(S.adv.muffin?5:0);return prod*(1+0.1*S.altar.auto)*(1+0.25*S.altar.magic)*(1+0.1*S.crumbs);}
+function bPrice(bd){return Math.round(bd.base*Math.pow(bd.mult,S.b[bd.id]));}
+function aPrice(a){return Math.round(a.base*Math.pow(a.mult,S.altar[a.id]));}
+function questPct(){var n=0;for(var i=0;i<S.quests.length;i++)n+=S.quests[i];return n*10;}
+
+/* ===================== слоты ===================== */
+function renderSlots(){
+ var box=$('#slots');box.innerHTML='';
+ var h=document.createElement('h1');h.textContent='Печенька кликер';box.appendChild(h);
+ var p=document.createElement('p');p.className='sub';p.textContent='Выберите слот сохранения';box.appendChild(p);
+ var grid=document.createElement('div');grid.className='slotgrid';box.appendChild(grid);
+ slots.forEach(function(sl,i){
+  var card=document.createElement('div');card.className='slotcard';
+  if(sl&&sl.save){var s=sl.save;
+   card.innerHTML='<div class="slotname">Слот '+(i+1)+'</div>'+
+    '<div class="slotmode">'+(s.mode==='story'?'сюжетный режим':'свободный режим')+'</div>'+
+    '<div class="bar"><i style="width:'+(s.mode==='story'?questPctOf(s):0)+'%"></i></div>'+
+    '<div class="slotline">Сюжет пройден: '+(s.mode==='story'?questPctOf(s):0)+'%</div>'+
+    '<div class="slotline">Перерождений: '+fmt(s.rebirths)+'</div>'+
+    '<div class="slotline">Всего испечено: '+fmt(s.totalBaked)+'</div>'+
+    '<div class="srow"><button class="btn" data-slot-enter="'+i+'">Играть</button><button class="btn small" data-slot-del="'+i+'">Сбросить</button></div>';
+  }else{
+   card.innerHTML='<div class="slotname">Слот '+(i+1)+'</div><div class="slotline">пусто</div>'+
+    '<div class="srow"><button class="btn small" data-slot-new="'+i+'" data-mode="free">Свободный режим</button>'+
+    '<button class="btn small" data-slot-new="'+i+'" data-mode="story">Сюжетный</button></div>';
+  }
+  grid.appendChild(card);
+ });
+}
+function questPctOf(s){var n=0;for(var i=0;i<s.quests.length;i++)n+=s.quests[i];return n*10;}
+
+function enterGame(i){
+ slotIdx=i;S=slots[i].save;
+ buildShop();buildAltar();buildDiary();
+ if(S.mode==='story')buildQuests();
+ applyMode();offlineGain();
+ $('#slots').classList.add('hidden');$('#game').classList.remove('hidden');
+ if(S.quantum)$('#trophy').classList.remove('hidden');
+ showPanel('shop');updateAll();
+ if(S.tut<TUT.length)showTutorial();
+}
+function applyMode(){
+ var adv=$('#nav [data-panel=adventure]'),qs=$('#nav [data-panel=quests]');
+ var showAdv=S.mode==='story'&&(S.runBaked>=1000||S.adv.step>0||S.adv.finished);
+ adv.classList.toggle('hidden',!showAdv);
+ qs.classList.toggle('hidden',S.mode!=='story');
+}
+
+/* ===================== лавка ===================== */
+function buildShop(){
+ var list=$('#shoplist');list.innerHTML='';shopRows={};
+ BUILDINGS.forEach(function(bd){
+  var row=document.createElement('div');row.className='row'+(SOCKS[bd.id]?' socked':'');
+  var sock=SOCKS[bd.id]?'<span class="sock" aria-hidden="true"></span>':'';
+  row.innerHTML=sock+'<div class="rowl"><div class="rname">'+bd.name+'</div><div class="rdesc">'+bd.desc+'</div><div class="rcount"></div></div>'+
+   '<div class="rowr"><div class="rprice"></div><button class="btn small" data-buy="'+bd.id+'">купить</button><span class="bestmark hidden">выгоднее</span></div>';
+  list.appendChild(row);shopRows[bd.id]=row;
+ });
+}
+function updateShop(){
+ var bestId=null,bestPrice=Infinity;
+ BUILDINGS.forEach(function(bd){var c=S.b[bd.id];if(c<100){var pr=bPrice(bd);if(pr<=S.cookies&&pr<bestPrice){bestPrice=pr;bestId=bd.id;}}});
+ BUILDINGS.forEach(function(bd){
+  var row=shopRows[bd.id],c=S.b[bd.id],maxed=c>=100,pr=bPrice(bd);
+  row.querySelector('.rcount').textContent='× '+c+' / 100';
+  var pe=row.querySelector('.rprice');pe.textContent=fmt(pr);pe.className='rprice '+(S.cookies>=pr?'price-ok':'price-no');
+  row.querySelector('button').textContent=maxed?'максимум':'купить';
+  row.classList.toggle('maxed',maxed);
+  row.querySelector('.bestmark').classList.toggle('hidden',bd.id!==bestId);
+ });
+}
+
+/* ===================== алтарь ===================== */
+function buildAltar(){
+ var list=$('#altarlist');list.innerHTML='';altarRows={};
+ ALTAR.forEach(function(a){
+  var row=document.createElement('div');row.className='row';
+  row.innerHTML='<div class="rowl"><div class="rname">'+a.name+'</div><div class="rdesc">'+a.desc+'</div><div class="rcount"></div></div>'+
+   '<div class="rowr"><div class="rprice"></div><button class="btn small" data-alt="'+a.id+'">купить</button></div>';
+  list.appendChild(row);altarRows[a.id]=row;
+ });
+}
+function updateAltar(){
+ $('#tokline').innerHTML='Токов: <b>'+fmt(S.tokens)+'</b>';
+ ALTAR.forEach(function(a){
+  var row=altarRows[a.id],lv=S.altar[a.id],maxed=lv>=a.max,pr=aPrice(a);
+  row.querySelector('.rcount').textContent='уровень '+lv+' / '+a.max;
+  var pe=row.querySelector('.rprice');pe.textContent=fmt(pr)+' токов';pe.className='rprice '+(S.tokens>=pr?'price-ok':'price-no');
+  row.querySelector('button').textContent=maxed?'максимум':'купить';
+  row.classList.toggle('maxed',maxed);
+ });
+}
+
+/* ===================== перерождение ===================== */
+function updateRebirth(){
+ $('#rebinfo').innerHTML='Испечено за забег: <b>'+fmt(S.runBaked)+'</b> из 1 000 000<br>Звёздной крошки: <b>'+fmt(S.crumbs)+'</b> (+'+(S.crumbs*10)+'% к доходу)<br>Перерождений: <b>'+fmt(S.rebirths)+'</b>';
+ $('#quantbox').classList.toggle('hidden',S.rebirths<500||S.quantum);
+}
+function doRebirth(){
+ if(S.runBaked<1e6){toast('Нужно испечь 1 000 000 печенек за забег (сейчас '+fmt(S.runBaked)+')');return;}
+ var gain=Math.floor(Math.sqrt(S.runBaked/1e6));
+ S.crumbs+=gain;S.tokens+=gain*3;S.rebirths++;
+ S.b={click:0,cursor:0,granny:0,farm:0,factory:0,portal:0};
+ S.runBaked=0;S.cookies=1000*S.altar.legacy;
+ toast('Перерождение! +'+gain+' зв. крошки, +'+(gain*3)+' токов');
+ if(!S.rebirthNote){S.rebirthNote=true;S.diaryExtra.push({t:'Запись после перерождения. Ты вернулся в начало пути, но печи помнят всё. Крошка при тебе — значит, ты всё ещё наш.'});buildDiary();}
+ updateAll();saveAll();
+}
+function doQuantum(){
+ if(S.rebirths<500){toast('Квантовый скачок доступен после 500 перерождений (сейчас '+S.rebirths+')');return;}
+ if(!confirm('Квантовый скачок обнулит все перерождения, звёздную крошку, токи и Алтарь. Взамен вы получите Кубок печальной службы. Продолжить?'))return;
+ S.rebirths=0;S.crumbs=0;S.tokens=0;
+ for(var k in S.altar)S.altar[k]=0;
+ S.b={click:0,cursor:0,granny:0,farm:0,factory:0,portal:0};
+ S.cookies=0;S.runBaked=0;S.quantum=true;S.quantumCount=(S.quantumCount||0)+1;
+ $('#trophy').classList.remove('hidden');
+ toast('Кубок печальной службы получен. Он теперь в углу экрана.');
+ updateAll();saveAll();
+}
+
+/* ===================== квесты ===================== */
+function buildQuests(){
+ var list=$('#questlist');list.innerHTML='';
+ QUESTS.forEach(function(q,i){
+  var el=document.createElement('div');el.className='qitem'+(S.quests[i]?' done':'');
+  el.innerHTML='<span class="qdot"></span><b>'+q.name+'</b> — '+q.desc;
+  el.setAttribute('data-qi',String(i));list.appendChild(el);
+ });
+}
+function updateQuests(){
+ if(S.mode!=='story')return;
+ $('#questpct').innerHTML='Сюжет пройден: <b>'+questPct()+'%</b>';
+ var rew=cps()*20+100;
+ QUESTS.forEach(function(q,i){
+  var el=$('#questlist [data-qi="'+i+'"]');
+  if(!S.quests[i]&&q.check(S)){
+   S.quests[i]=1;
+   S.cookies+=rew;S.runBaked+=rew;S.totalBaked+=rew;
+   el.classList.add('done');
+   toast('Квест выполнен: '+q.name+' (+ '+fmt(rew)+' печенек)');
+  }
+ });
+}
+
+/* ===================== дневник ===================== */
+function buildDiary(){
+ var list=$('#diarylist');list.innerHTML='';
+ DIARY.slice(0,S.diarySeen).forEach(function(e){
+  var el=document.createElement('div');el.className='dentry';el.textContent=e.t;list.appendChild(el);
+ });
+ S.diaryExtra.forEach(function(e){
+  var el=document.createElement('div');el.className='dentry';el.textContent=e.t;list.appendChild(el);
+ });
+ if(S.diarySeen===0&&S.diaryExtra.length===0){
+  var el=document.createElement('div');el.className='dentry';el.textContent='Пока пусто. Бабушка начала писать дневник после первых 50 испечённых печенек.';list.appendChild(el);
+ }
+}
+function checkDiary(){
+ while(S.diarySeen<DIARY.length&&S.totalBaked>=DIARY[S.diarySeen].at){
+  S.diarySeen++;toast('Новая запись в дневнике бабушки Агаты');
+ }
+ buildDiary();
+}
+
+/* ===================== приключение ===================== */
+function advRender(){
+ var A=S.adv,box=$('#advbtns'),ttl=$('#advtitle'),txt=$('#advtext');
+ var btn=function(l,v){return '<button class="btn" data-adv="'+v+'">'+l+'</button>';};
+ if(A.step===0){
+  ttl.textContent='Глава первая. Портальный страж';
+  txt.textContent='В глубине пекарни открылся дрожащий портал. На пороге стоит страж из карамели и требует ответ: зачем вы пришли в Печенье-измерение?';
+  box.innerHTML=btn('Поклониться и пройти','bow')+btn('Подкупить большим печеньком (200)','bribe')+btn('Просочиться мимо','sneak');
+ }else if(A.step===1){
+  ttl.textContent='Глава вторая. Древняя печь';
+  txt.textContent='Огромная печь заговаривает с вами рифмами: «Что становится больше, если из неё забирать?»';
+  box.innerHTML=btn('Тесто','dough')+btn('Яма','pit')+btn('Дружба','friend');
+ }else if(A.step===2){
+  ttl.textContent='Глава третья. Тёмный Кекс';
+  txt.textContent='Из тени выходит Тёмный Кекс — горбатый, пахнет корицей и обидой. Он смотрит на вашу пекарню и молчит выразительно.';
+  box.innerHTML=btn('Поделиться с ним печенькой','share')+btn('Вызвать на поедательный поединок','duel')+btn('Тихо уйти','leave');
+ }else{
+  ttl.textContent='Приключение пройдено';
+  txt.textContent='Портал тихо закрывается за вашей спиной. Пекарня снова пахнет ванилью — и немного победой.';
+  box.innerHTML=btn('Пройти заново','restart');
+ }
+}
+function advStep(n){S.adv.step=n;advRender();applyMode();updateAll();saveSoon();}
+function advChoice(v){
+ var A=S.adv;
+ if(v==='restart'){A.step=0;advRender();saveSoon();return;}
+ if(A.step===0){
+  A.guardMet=true;applyMode();
+  if(v==='bow'){toast('Страж кивнул и отступил в сторону');advStep(1);}
+  else if(v==='bribe'){
+   if(S.cookies>=200){S.cookies-=200;toast('Страж взял печеньку, смутился и пропустил вас');advStep(1);}
+   else toast('Не хватает печенек на подкуп: нужно 200');
+  }else{
+   if(Math.random()<0.5){toast('Вы просочились мимо незамеченным!');advStep(1);}
+   else{var tax=Math.floor(S.cookies*0.1);S.cookies-=tax;toast('Страж заметил вас и взял «налог на хруст»: -'+fmt(tax));advStep(1);}
+  }
+ }else if(A.step===1){
+  if(v==='pit'){S.adv.riddle=true;S.cookies+=3000;S.runBaked+=3000;S.totalBaked+=3000;toast('Печь довольно урчит: +3000 печенек');advStep(2);}
+  else if(v==='friend'){
+   if(S.adv.friend)toast('Дружба с печью уже заключена');
+   else{S.adv.friend=true;toast('Печь приняла ваш ответ. Сила клика навсегда выросла!');}
+   advStep(2);
+  }
+  else toast('Печь молчит и поджимает заслонку. Не то.');
+ }else if(A.step===2){
+  if(v==='share'){
+   if(!S.adv.muffin){S.adv.muffin=true;toast('Тёмный Кекс навсегда становится вашим печником: +5 печенек в секунду');S.diaryExtra.push({t:'Запись о Кексе. Я оставила ему кусочек теста — и теперь он печёт для нас. Никогда не недооценивай обиженных кексов.'});buildDiary();}
+   else toast('Кекс и так уже печёт для вас');
+   S.adv.finished=true;advStep(3);
+  }else if(v==='duel'){
+   if(Math.random()<0.6){S.crumbs+=1;toast('Вы победили в поедательном поединке! +1 звёздная крошка');}
+   else{var lost=Math.floor(S.cookies*0.2);S.cookies-=lost;toast('Кекс съел вашу партию быстрее. Потеряно '+fmt(lost)+' печенек');}
+   S.adv.finished=true;advStep(3);
+  }else{S.adv.finished=true;advStep(3);}
+ }
+}
+
+/* ===================== клики ===================== */
+var lastX=0,lastY=0,holdTimer=null;
+function doClick(x,y){
+ var n=clickPower();
+ if(Math.random()<0.05*S.altar.gold)n*=2;
+ S.cookies+=n;S.runBaked+=n;S.totalBaked+=n;
+ floatText(x,y,'+'+fmt(n));
+ var c=$('#cookie');c.classList.remove('boing');void c.offsetWidth;c.classList.add('boing');
+}
+var cookie=$('#cookie');
+cookie.addEventListener('pointerdown',function(e){
+ if(e.pointerType==='mouse'&&e.button===1)return;
+ lastX=e.clientX;lastY=e.clientY;
+ doClick(e.clientX,e.clientY);
+ clearInterval(holdTimer);
+ var iv=Math.max(20,120*Math.pow(0.8,S.altar.hands));
+ holdTimer=setInterval(function(){doClick(lastX,lastY);},iv);
+});
+cookie.addEventListener('pointermove',function(e){lastX=e.clientX;lastY=e.clientY;});
+window.addEventListener('pointerup',function(){clearInterval(holdTimer);holdTimer=null;});
+cookie.addEventListener('pointerleave',function(){clearInterval(holdTimer);holdTimer=null;});
+cookie.addEventListener('contextmenu',function(e){e.preventDefault();});
+
+/* ===================== панели и обработчики ===================== */
+function showPanel(id){
+ $$('.panel').forEach(function(p){p.classList.toggle('active',p.id==='p-'+id);});
+ $$('.navbtn[data-panel]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-panel')===id);});
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button, .qitem, #trophy');
+ if(!b)return;
+ sparks(b);
+ var t=b.getAttribute('data-panel');
+ if(t){showPanel(t);return;}
+ var act=b.getAttribute('data-buy');
+ if(act){buyBuilding(act);return;}
+ act=b.getAttribute('data-alt');
+ if(act){buyAltar(act);return;}
+ if(b.getAttribute('data-reb')){doRebirth();return;}
+ if(b.getAttribute('data-quant')){doQuantum();return;}
+ act=b.getAttribute('data-adv');
+ if(act){advChoice(act);return;}
+ act=b.getAttribute('data-slot-new');
+ if(act){var i=parseInt(act,10);slots[i]={mode:b.getAttribute('data-mode'),save:freshSave(b.getAttribute('data-mode'))};saveAll();enterGame(i);return;}
+ act=b.getAttribute('data-slot-enter');
+ if(act){enterGame(parseInt(act,10));return;}
+ act=b.getAttribute('data-slot-del');
+ if(act){if(confirm('Сбросить слот '+(parseInt(act,10)+1)+' безвозвратно?')){slots[parseInt(act,10)]=null;saveAll();renderSlots();}return;}
+ act=b.getAttribute('data-menu');
+ if(act==='slots'){saveAll();$('#game').classList.add('hidden');$('#slots').classList.remove('hidden');renderSlots();return;}
+ if(act==='reset'){if(confirm('Сбросить этот слот безвозвратно?')){slots[slotIdx]=null;saveAll();$('#game').classList.add('hidden');$('#slots').classList.remove('hidden');renderSlots();}return;}
+ act=b.getAttribute('data-tut');
+ if(act){tutStep(act);return;}
+ act=b.getAttribute('data-share');
+ if(act){doShare(act);return;}
+ if(b.getAttribute('data-close')){b.closest('.overlay').classList.add('hidden');return;}
+ if(b.id==='btn-install'){doInstall();return;}
+ if(b.id==='trophy'){openShare();return;}
+});
+
+/* ===================== покупки ===================== */
+function buyBuilding(id){
+ var bd=null;BUILDINGS.forEach(function(x){if(x.id===id)bd=x;});
+ var c=S.b[id];
+ if(c>=100){toast('Достигнут максимум — '+bd.name);return;}
+ var pr=bPrice(bd);
+ if(S.cookies<pr){toast('Не хватает печенек: нужно ещё '+fmt(pr-S.cookies));return;}
+ S.cookies-=pr;S.b[id]++;updateShop();updateHUD();updateQuests();saveSoon();
+}
+function buyAltar(id){
+ var a=null;ALTAR.forEach(function(x){if(x.id===id)a=x;});
+ if(S.altar[id]>=a.max){toast('Достигнут максимум — '+a.name);return;}
+ var pr=aPrice(a);
+ if(S.tokens<pr){toast('Не хватает токов: нужно ещё '+fmt(pr-S.tokens));return;}
+ S.tokens-=pr;S.altar[id]++;updateAltar();updateRebirth();saveSoon();
+}
+
+/* ===================== HUD и тик ===================== */
+function updateHUD(){
+ $('#hud').textContent=fmt(S.cookies)+' печенек';
+ $('#huds').textContent=fmt(cps())+' в секунду  |  за клик: '+fmt(clickPower());
+}
+function updateAll(){updateHUD();updateShop();updateAltar();updateRebirth();updateQuests();}
+function tick(){
+ if(!S)return;
+ var inc=cps()*0.1;
+ S.cookies+=inc;S.runBaked+=inc;S.totalBaked+=inc;
+ updateHUD();updateShop();updateAltar();updateRebirth();
+ checkDiary();updateQuests();applyMode();
+ tickCount++;
+ if(tickCount>=50){tickCount=0;saveAll();}
+}
+setInterval(tick,100);
+window.addEventListener('beforeunload',saveAll);
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveAll();});
+
+/* ===================== оффлайн-доход ===================== */
+function offlineGain(){
+ var lv=S.altar.offline;if(!lv)return;
+ var el=(Date.now()-(S.lastSeen||Date.now()))/3600000;
+ if(el<0.05)return;
+ var g=cps()*0.1*lv*Math.min(el,1);
+ if(g<1)return;
+ S.cookies+=g;S.runBaked+=g;S.totalBaked+=g;
+ toast('Пока вас не было, пекарня пекла: +'+fmt(g)+' печенек');
+}
+
+/* ===================== обучение ===================== */
+function showTutorial(){renderTut();}
+function renderTut(){
+ var st=TUT[S.tut];
+ $('#tutorial').innerHTML='<div class="obox"><h3>Обучение ('+(S.tut+1)+' из '+TUT.length+'): '+st.t+'</h3><p>'+st.d+'</p><div class="orow" style="flex-direction:row"><button class="btn" data-tut="next">Дальше</button><button class="btn small" data-tut="skip">Пропустить обучение</button></div></div>';
+ $('#tutorial').classList.remove('hidden');
+}
+function tutStep(act){
+ if(act==='next'){S.tut++;if(S.tut>=TUT.length){S.tut=TUT.length;$('#tutorial').classList.add('hidden');}else renderTut();}
+ else{S.tut=TUT.length;$('#tutorial').classList.add('hidden');}
+ saveAll();
+}
+
+/* ===================== кубок и шаринг ===================== */
+function shareUrl(){var u=location.href.split('?')[0].split('#')[0];return u+(u.indexOf('?')>=0?'&':'?')+'trophy=1';}
+function openShare(){
+ var u=shareUrl(),msg='Я получил Кубок печальной службы в «Печеньке кликере». За долгую службу бабушке Агате!';
+ var box=$('#share');
+ box.innerHTML='<div class="obox"><h3>Кубок печальной службы</h3><p>За долгую службу бабушке Агате. Поделитесь с друзьями:</p><div class="orow">'+
+  '<button class="btn" data-share="native">Отправить через мессенджер</button>'+
+  '<button class="btn" data-share="tg">Telegram</button>'+
+  '<button class="btn" data-share="wa">WhatsApp</button>'+
+  '<button class="btn" data-share="vk">ВКонтакте</button>'+
+  '<button class="btn" data-share="copy">Скопировать ссылку</button>'+
+  '<button class="btn small" data-close="1">Закрыть</button></div></div>';
+ box.classList.remove('hidden');
+}
+function doShare(act){
+ var u=shareUrl(),msg='Я получил Кубок печальной службы в «Печеньке кликере». За долгую службу бабушке Агате!';
+ if(act==='native'&&navigator.share){navigator.share({title:'Печенька кликер',text:msg,url:u}).catch(function(){});}
+ else if(act==='tg'){window.open('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(msg),'_blank');}
+ else if(act==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(msg+' '+u),'_blank');}
+ else if(act==='vk'){window.open('https://vk.com/share.php?url='+encodeURIComponent(u)+'&title='+encodeURIComponent(msg),'_blank');}
+ else if(act==='copy'){
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Ссылка скопирована');});}
+  else{toast('Не удалось скопировать: '+u);}
+ }
+ $('#share').classList.add('hidden');
+}
+/* ===================== установка как приложение ===================== */
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();deferredPrompt=e;
+ if(!window.matchMedia('(display-mode: standalone)').matches)$('#btn-install').classList.remove('hidden');
+});
+window.addEventListener('appinstalled',function(){$('#btn-install').classList.add('hidden');deferredPrompt=null;});
+function doInstall(){
+ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;return;}
+ alert('Установка вручную:\n\nКомпьютер (Chrome, Edge): значок установки в правой части адресной строки браузера.\n\nAndroid (Chrome): меню с тремя точками - «Установить приложение» или «Добавить на главный экран».\n\niPhone (Safari): кнопка «Поделиться» - «На экран Домой».\n\nЧтобы установка стала доступна, откройте игру по ссылке в интернете (например, через GitHub Pages) - сам файл тоже работает без интернета, но установка иконки браузер даёт только для страниц в сети.');
+}
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+ navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+
+/* ===================== прочее ===================== */
+(function(){
+ var snow=$('#snow');
+ for(var i=0;i<45;i++){
+  var f=document.createElement('div');f.className='flake';
+  var sz=2+Math.random()*4;
+  f.style.width=sz+'px';f.style.height=sz+'px';
+  f.style.left=(Math.random()*100)+'vw';
+  f.style.opacity=String(0.4+Math.random()*0.6);
+  f.style.animationDuration=(6+Math.random()*10)+'s';
+  f.style.animationDelay=(-Math.random()*16)+'s';
+  snow.appendChild(f);
+ }
+ var CHIPS=[[22,16,13],[52,9,10],[74,26,15],[36,38,12],[14,52,11],[47,58,16],[70,54,12],[27,70,14],[57,78,11],[79,72,9]];
+ var ck=$('#cookie');
+ CHIPS.forEach(function(p){
+  var ch=document.createElement('div');ch.className='chip';
+  ch.style.left=p[0]+'%';ch.style.top=p[1]+'%';ch.style.width=p[2]+'%';ch.style.height=p[2]*0.8+'%';
+  ck.appendChild(ch);
+ });
+ if(new URLSearchParams(location.search).get('trophy')){
+  var bn=$('#banner');
+  bn.innerHTML='Ваш друг получил Кубок печальной службы — может, и вам пора? <span class="x" data-close="1">×</span>';
+  bn.classList.remove('hidden');
+ }
+ bn_close();
+})();
+function bn_close(){document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('x'))e.target.parentElement.classList.add('hidden');});}
+renderSlots();
+</script>
+</body>
+</html>
